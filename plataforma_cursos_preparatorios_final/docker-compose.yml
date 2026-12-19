@@ -1,0 +1,33 @@
+
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: prep_courses_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: prep_courses
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+
+  api:
+    build: .
+    container_name: prep_courses_api
+    environment:
+      DATABASE_URL: postgresql://admin:adminpassword@db:5432/prep_courses
+      SECRET_KEY: change-this-secret-in-production
+      UPLOAD_DIR: /app/storage/evidences
+      CORS_ORIGINS: http://localhost:5500,http://127.0.0.1:5500
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      - ./storage:/app/storage
+
+volumes:
+  pgdata:

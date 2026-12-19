@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Local storage & uploads (never commit user evidences)
+storage/
+uploads/
+*.pdf
+*.xlsx
+*.docx
+
+# Databases
+*.sqlite
+*.sqlite3
+*.db
+pgdata/
+
+# IDEs & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Node / Frontend builds
+node_modules/
+dist/
+build/

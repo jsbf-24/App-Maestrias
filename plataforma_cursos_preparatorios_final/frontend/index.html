@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cursos Preparatorios de Maestrías</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Gestión de Cursos Preparatorios</h1>
+      <span class="subtitle">Seguimiento académico, alertas y trazabilidad</span>
+    </div>
+    <div id="user-info" class="user-info hidden">
+      <span id="role-badge" class="badge"></span>
+      <span id="user-email"></span>
+      <button id="logout-btn" class="btn btn-outline">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Vista de Login / Registro -->
+    <section id="auth-view" class="card login-card">
+      <div class="auth-switch">
+        <button class="tab active" id="show-login">Iniciar sesión</button>
+        <button class="tab" id="show-register">Crear cuenta (Postulante)</button>
+      </div>
+
+      <form id="login-form">
+        <label for="email">Correo institucional</label>
+        <input type="email" id="email" placeholder="coordinador@uide.edu.ec" required />
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" placeholder="••••••••" required />
+        <button type="submit" class="btn btn-primary full-width">Ingresar</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <label for="reg-name">Nombre completo</label>
+        <input type="text" id="reg-name" placeholder="Juan Pérez" required />
+        <label for="reg-email">Correo electrónico</label>
+        <input type="email" id="reg-email" placeholder="juan@ejemplo.com" required />
+        <label for="reg-phone">Teléfono</label>
+        <input type="text" id="reg-phone" placeholder="0999999999" />
+        <label for="reg-password">Contraseña</label>
+        <input type="password" id="reg-password" minlength="6" required />
+        <button type="submit" class="btn btn-primary full-width">Registrarme</button>
+      </form>
+      <p id="auth-msg" class="muted hidden"></p>
+      <p id="auth-error" class="error-text hidden"></p>
+    </section>
+
+    <!-- Vista Principal -->
+    <section id="app-view" class="hidden">
+      <nav class="tabs" id="nav-tabs">
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="programs" data-roles="admin,coordinator">Programas y Cursos</button>
+        <button class="tab" data-tab="evidences">Evidencias</button>
+        <button class="tab" data-tab="followups" data-roles="tutor,coordinator,admin">Seguimientos</button>
+        <button class="tab" data-tab="reports" data-roles="tutor,coordinator,admin">Reportes y Alertas</button>
+        <button class="tab" data-tab="audit" data-roles="coordinator,admin">Auditoría</button>
+      </nav>
+
+      <!-- Dashboard -->
+      <div id="tab-dashboard" class="tab-panel active">
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="card">
+          <h3>Inscripciones registradas</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Postulante</th><th>Programa</th><th>Avance</th><th>Tutor</th><th>Estado</th><th>Riesgo</th>
+              </tr>
+            </thead>
+            <tbody id="enrollments-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Programas y Cursos -->
+      <div id="tab-programs" class="tab-panel">
+        <div class="card">
+          <h3>Crear Programa de Maestría</h3>
+          <form id="program-form" class="form-grid">
+            <div><label>Código</label><input id="prog-code" required /></div>
+            <div><label>Nombre</label><input id="prog-name" required /></div>
+            <div class="full-span"><button type="submit" class="btn btn-primary">Guardar programa</button></div>
+          </form>
+          <pre id="prog-result" class="output hidden"></pre>
+        </div>
+      </div>
+
+      <!-- Evidencias -->
+      <div id="tab-evidences" class="tab-panel">
+        <div class="card" id="upload-evidence-card">
+          <h3>Cargar evidencia (Postulante)</h3>
+          <form id="evidence-form" class="form-grid">
+            <div><label>ID Actividad</label><input type="number" id="activity-id" value="1" min="1" required /></div>
+            <div><label>Archivo</label><input type="file" id="evidence-file" accept=".pdf,.docx,.zip,.png,.jpg" required /></div>
+            <div class="full-span"><button type="submit" class="btn btn-primary">Subir evidencia</button></div>
+          </form>
+          <pre id="evidence-result" class="output hidden"></pre>
+        </div>
+        <div class="card">
+          <h3>Listado de evidencias</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Actividad</th><th>Archivo</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="evidences-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Seguimientos -->
+      <div id="tab-followups" class="tab-panel">
+        <div class="card">
+          <h3>Registrar seguimiento individual</h3>
+          <form id="followup-form" class="form-grid">
+            <div><label>ID Inscripción</label><input type="number" id="fu-enrollment" value="1" min="1" required /></div>
+            <div>
+              <label>Medio</label>
+              <select id="fu-channel">
+                <option value="phone">Llamada telefónica</option>
+                <option value="email">Correo electrónico</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="video_call">Videoconferencia</option>
+                <option value="in_person">Reunión presencial</option>
+              </select>
+            </div>
+            <div class="full-span"><label>Resultado</label><input id="fu-outcome" required /></div>
+            <div class="full-span"><label>Respuesta del postulante</label><input id="fu-response" placeholder="Dejar vacío si no respondió" /></div>
+            <div class="full-span"><label>Observaciones</label><textarea id="fu-observations" rows="2"></textarea></div>
+            <div class="full-span"><button type="submit" class="btn btn-primary">Guardar seguimiento</button></div>
+          </form>
+          <pre id="followup-result" class="output hidden"></pre>
+        </div>
+      </div>
+
+      <!-- Reportes y Alertas -->
+      <div id="tab-reports" class="tab-panel">
+        <div class="card">
+          <h3>Exportación dinámica y alertas</h3>
+          <div class="actions-row">
+            <button id="btn-track-xlsx" class="btn btn-primary">Matriz Seguimiento (.xlsx)</button>
+            <button id="btn-track-pdf" class="btn btn-outline">Matriz Seguimiento (.pdf)</button>
+            <button id="btn-trace-xlsx" class="btn btn-outline">Trazabilidad (.xlsx)</button>
+            <button id="btn-trace-pdf" class="btn btn-outline">Trazabilidad (.pdf)</button>
+            <button id="btn-app-pdf" class="btn btn-outline">Reporte Postulante #1 (.pdf)</button>
+            <button id="btn-run-alerts" class="btn btn-outline">Ejecutar Alertas (15/10/5/3/1)</button>
+          </div>
+          <pre id="reports-result" class="output hidden"></pre>
+        </div>
+      </div>
+
+      <!-- Auditoría -->
+      <div id="tab-audit" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3>Bitácora de auditoría</h3>
+            <button id="btn-refresh-audit" class="btn btn-outline">Actualizar</button>
+          </div>
+          <pre id="audit-result" class="output"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
